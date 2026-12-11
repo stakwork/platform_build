@@ -122,9 +122,9 @@ cc_genrule {
         ":apexd_host",
         ":apexer",
         ":append2simg",
+        ":avb_openssl_for_otatools",
         ":avbtool",
         ":blk_alloc_to_base_fs",
-        ":brillo_update_payload",
         ":brotli",
         ":bsdiff",
         ":build_image",
@@ -209,6 +209,7 @@ cc_genrule {
         default: [],
     }) + select(soong_config_variable("otatools", "use_otatools_recovery_signing_tools"), {
         true: [
+            ":sign_ota_recovery_image",
             ":sign_recovery_image",
             ":signing_utils",
         ],
